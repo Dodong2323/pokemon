@@ -1,0 +1,334 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: #0f1221a8;
+}
+
+/* Pokeball container */
+.pokeball {
+  position: relative;
+  width: 192px;
+  height: 192px;
+  cursor: pointer;
+}
+
+.pokeball-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: red;
+  border: 8px solid black;
+  border-bottom: 4px solid black;
+  border-radius: 96px 96px 0 0;
+  transition: transform 0.5s ease;
+}
+
+.pokeball-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: white;
+  border: 8px solid black;
+  border-top: 4px solid black;
+  border-radius: 0 0 96px 96px;
+  transition: transform 0.5s ease;
+}
+
+.pokeball-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: black;
+  transform: translateY(-50%);
+  transition: transform 0.5s ease;
+}
+
+.pokeball-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  background: white;
+  border: 8px solid black;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.pokeball.open .pokeball-top {
+  transform: translateY(-80px);
+}
+
+.pokeball.open .pokeball-bottom {
+  transform: translateY(80px);
+}
+
+.pokeball.open .pokeball-button {
+  transform: translate(-50%, -105px);
+  box-shadow:
+    0 0 10px 5px rgba(173, 216, 230, 0.7),
+    0 0 20px 10px rgba(173, 216, 230, 0.5),
+    0 0 30px 15px rgba(173, 216, 230, 0.3);
+}
+
+.pokeball.open .pokeball-line {
+  transform: translateY(calc(-50% - 80px));
+}
+
+/* Light burst */
+.light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 4px;
+  border-radius: 30px / 10px;
+  background-color: rgb(255, 235, 9);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px 6px rgb(255, 235, 9);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 0;
+}
+
+@keyframes explodeGlow {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    box-shadow: 0 0 4px 4px rgb(255, 235, 9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+    box-shadow: 0 0 8px 8px rgb(255, 235, 9),
+      0 0 14px 14px rgba(255, 235, 9, 0.8);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2);
+    box-shadow: 0 0 20px 20px rgba(255, 235, 9, 0),
+      0 0 30px 30px rgba(255, 235, 9, 0);
+  }
+}
+
+.pokeball.open .light {
+  opacity: 1;
+  animation: explodeGlow 0.8s forwards;
+}
+
+/* Triangles (optional, hidden for now) */
+.triangle {
+  display: none;
+}
+
+/* Bronzor container */
+.bronzor-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.1);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pokeball.open .bronzor-container {
+  animation: fadeInScale 0.6s ease-out forwards;
+}
+
+/* Fade-in animation */
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Bronzor styling */
+.bronzor {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  background-color: #5f8f92;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.levitate {
+  animation: floatUpDown 3s ease-in-out infinite;
+}
+
+@keyframes floatUpDown {
+
+  0%,
+  100% {
+    transform: translateY(-10px);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+/* Outer orbs */
+.orb {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: #4f7c81;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.orb.top {
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.orb.bottom {
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.orb.lower-left {
+  bottom: 22%;
+  left: -5px;
+}
+
+.orb.lower-right {
+  bottom: 22%;
+  right: -5px;
+}
+
+.orb.upper-left {
+  top: 22%;
+  left: -5px;
+}
+
+.orb.upper-right {
+  top: 22%;
+  right: -5px;
+}
+
+/* Center of Bronzor */
+.center {
+  position: absolute;
+  top: 15%;
+  left: 15%;
+  width: 70%;
+  height: 70%;
+  background-color: #395b5e;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.inner-ring {
+  position: relative;
+  width: 60%;
+  height: 60%;
+  background-color: #395b5e;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.orb.inside {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background-color: #4f7c81;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.orb.inside.top-left {
+  top: 10%;
+  left: 10%;
+}
+
+.orb.inside.top-right {
+  top: 10%;
+  right: 10%;
+}
+
+.orb.inside.bottom-left {
+  bottom: 10%;
+  left: 10%;
+}
+
+.orb.inside.bottom-right {
+  bottom: 10%;
+  right: 10%;
+}
+
+.middle-ring {
+  width: 15px;
+  height: 15px;
+  background-color: #4f7c81;
+  border-radius: 50%;
+  position: absolute;
+  z-index: 1;
+}
+
+.eye {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  /* keep width */
+  height: 3px;
+  /* make eyes very short */
+  background-color: #fdd835;
+  border-radius: 50%;
+  /* keeps oval shape */
+  transform: translateY(-50%);
+  transition: height 0.2s ease-in-out;
+}
+
+.eye.left {
+  left: 5px;
+}
+
+.eye.right {
+  right: 5px;
+}
+
+.pupil {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 6px;
+  /* very short pupil */
+  background-color: #2f4f4f;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scaleY(1);
+  transition: transform 0.2s ease-in-out;
+}

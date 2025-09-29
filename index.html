@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokeball</title>
+
+  <style>
+    /* Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      background: #0f1221a8;
+    }
+
+    /* Pokeball container */
+    .pokeball {
+      position: relative;
+      width: 192px;
+      height: 192px;
+      cursor: pointer;
+    }
+
+    .pokeball-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: red;
+      border: 8px solid black;
+      border-bottom: 4px solid black;
+      border-radius: 96px 96px 0 0;
+      transition: transform 0.5s ease;
+    }
+
+    .pokeball-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: white;
+      border: 8px solid black;
+      border-top: 4px solid black;
+      border-radius: 0 0 96px 96px;
+      transition: transform 0.5s ease;
+    }
+
+    .pokeball-line {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: black;
+      transform: translateY(-50%);
+      transition: transform 0.5s ease;
+    }
+
+    .pokeball-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 48px;
+      height: 48px;
+      background: white;
+      border: 8px solid black;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .pokeball.open .pokeball-top {
+      transform: translateY(-80px);
+    }
+
+    .pokeball.open .pokeball-bottom {
+      transform: translateY(80px);
+    }
+
+    .pokeball.open .pokeball-button {
+      transform: translate(-50%, -105px);
+      box-shadow:
+        0 0 10px 5px rgba(173, 216, 230, 0.7),
+        0 0 20px 10px rgba(173, 216, 230, 0.5),
+        0 0 30px 15px rgba(173, 216, 230, 0.3);
+    }
+
+    .pokeball.open .pokeball-line {
+      transform: translateY(calc(-50% - 80px));
+    }
+
+    /* Light burst */
+    .light {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 200px;
+      height: 4px;
+      border-radius: 30px / 10px;
+      background-color: rgb(255, 235, 9);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 8px 6px rgb(255, 235, 9);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: 0;
+    }
+
+    @keyframes explodeGlow {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+        box-shadow: 0 0 4px 4px rgb(255, 235, 9);
+      }
+
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+        box-shadow: 0 0 8px 8px rgb(255, 235, 9),
+          0 0 14px 14px rgba(255, 235, 9, 0.8);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2);
+        box-shadow: 0 0 20px 20px rgba(255, 235, 9, 0),
+          0 0 30px 30px rgba(255, 235, 9, 0);
+      }
+    }
+
+    .pokeball.open .light {
+      opacity: 1;
+      animation: explodeGlow 0.8s forwards;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="pokeball" id="pokeball">
+    <div class="pokeball-top"></div>
+    <div class="pokeball-bottom"></div>
+    <div class="pokeball-line"></div>
+    <div class="pokeball-button"></div>
+    <div class="light"></div>
+  </div>
+
+  <script>
+    const pokeball = document.getElementById('pokeball');
+    pokeball.addEventListener('click', () => {
+      pokeball.classList.toggle('open');
+    });
+  </script>
+
+</body>
+
+</html>
